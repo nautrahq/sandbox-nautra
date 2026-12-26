@@ -21,7 +21,17 @@ h1{margin-block:clamp(26px,3vw,44px) 12px;font-size:clamp(34px,5vw,64px);font-we
 :lang(ja) h1,:lang(zh-Hans) h1{font-weight:700;letter-spacing:0;font-size:clamp(31px,4.4vw,56px);line-height:1.3}
 .lead{margin-block:0;font-size:clamp(17px,1.5vw,20px);color:#d8cffa}
 .lead,h1{padding-right:min(20vw,260px)}
-#cannot{margin-top:24px;padding:14px 20px;border-radius:10px;background:#3c1aa6}
+#device{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}
+#verdict{margin:0;display:flex;align-items:baseline;gap:11px;font-size:16px;line-height:1.6}
+#verdict:before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#5ee6a8;transform:translateY(-1px)}
+[data-device=maybe] #verdict:before{background:#ffd166}
+[data-device=no] #device{padding:18px 22px;border-radius:14px;background:#2b2150}
+[data-device=no] #verdict{flex:1 1 24em}
+[data-device=no] #verdict:before{background:#ff8f8f}
+#send{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+[data-device=no] .open{background:none;box-shadow:inset 0 0 0 1.5px #7b68ff}
+[data-device=no] .open:hover{background:#2b2150}
+[data-device=no] .code{display:none}
 #together svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
 #together a{cursor:pointer}
 #together .stack{transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}

@@ -6,11 +6,21 @@ const words = {
     ja: 'Linux のイメージを、WebAssembly 用に作り直さずに動かしています。サーバーはありません。ログインも、記事の公開も、データの追加も、すべてこのタブの中で動きます。',
     zh: '这些 Linux 镜像没有为 WebAssembly 重新构建，也没有服务器。登录、发布文章、添加数据，全部在你的标签页中完成。'
   },
-  cannot: {
-    en: 'This browser lacks a WebAssembly feature that Nautra needs (JSPI), so the applications will not start here. Please open this page in a recent Chrome or Edge on a computer.',
-    ja: 'このブラウザには必要な WebAssembly の機能（JSPI）がないため、アプリは起動しません。パソコンの新しい Chrome か Edge で開いてください。',
-    zh: '此浏览器缺少所需的 WebAssembly 功能（JSPI），应用无法启动。请在电脑上用新版 Chrome 或 Edge 打开。'
+  yes: { en: 'Your browser can run all four.', ja: 'お使いのブラウザで、4つとも動かせます。', zh: '你的浏览器可以运行全部四个应用。' },
+  maybe: {
+    en: 'Your browser has what is needed, but this is untested on phones and may run out of memory.',
+    ja: '必要な機能はそろっていますが、スマホでの動作は未確認です。メモリが足りずに止まるかもしれません。',
+    zh: '你的浏览器具备所需功能，但尚未在手机上验证，可能会因内存不足而停止。'
   },
+  no: {
+    en: 'The applications do not run in this browser: it lacks a WebAssembly feature they need (JSPI). They run in a recent Chrome or Edge on a computer.',
+    ja: 'お使いのブラウザでは動きません。必要な WebAssembly の機能（JSPI）がないためです。パソコンの新しい Chrome か Edge なら動きます。',
+    zh: '这些应用无法在你的浏览器中运行，因为缺少所需的 WebAssembly 功能（JSPI）。请在电脑上使用新版 Chrome 或 Edge。'
+  },
+  send: { en: 'Send the link to a computer', ja: 'パソコンにリンクを送る', zh: '把链接发送到电脑' },
+  copy: { en: 'Copy the link', ja: 'リンクをコピー', zh: '复制链接' },
+  copied: { en: 'Link copied', ja: 'リンクをコピーしました', zh: '链接已复制' },
+  read: { en: 'View the code', ja: 'コードを見る', zh: '查看代码' },
   open: { en: 'Open {name}', ja: '{name} を動かす', zh: '运行 {name}' },
   source: { en: 'Code', ja: 'コード', zh: '代码' },
   figures: { en: '{seconds} s to start, {size} MB', ja: '起動まで{seconds}秒、{size} MB', zh: '启动 {seconds} 秒，{size} MB' },
@@ -75,6 +85,13 @@ const APPS = [
   { id: 'django', name: 'Django', seconds: 15, size: 31, slabs: ['alpinelinux', 'python', 'django', 'sqlite'] },
   { id: 'nextjs', name: 'Next.js', seconds: 34, size: 74, slabs: ['alpinelinux', 'nodedotjs', 'nextdotjs', 'sqlite'] }
 ];
+// The applications need WebAssembly that can wait (JSPI), and a service worker.
+const able = typeof WebAssembly.Suspending === 'function' && typeof WebAssembly.promising === 'function' && 'serviceWorker' in navigator;
+const phone = navigator.userAgentData?.mobile ?? /Android|iPhone|iPad|Mobile/.test(navigator.userAgent);
+const device = able ? (phone ? 'maybe' : 'yes') : 'no';
+document.documentElement.dataset.device = device;
+
+const code = id => `https://github.com/O6lvl4/sandbox-nautra-${id}`;
 const site = id => `https://o6lvl4.github.io/sandbox-nautra-${id}/`;
 
 // One slab, 300 wide, with its back corner at 0, 0 of its own group.
@@ -105,7 +122,7 @@ function together() {
   const stacks = APPS.map(({ id, name, slabs }, n) => {
     const x = 155 + n * 310 - 112;
     const pile = slabs.map((one, level) => slab(one, x, y(58) - level * 92, 0.75, n * 110 + level * 130)).join('');
-    return `<a href="${site(id)}" aria-label="${name}"><ellipse cx="${x + 112}" cy="${y(128)}" rx="112" ry="46" fill="#0b0620" opacity=".55"/><g class="stack">${pile}</g></a>`;
+    return `<a href="${able ? site(id) : code(id)}" aria-label="${name}"><ellipse cx="${x + 112}" cy="${y(128)}" rx="112" ry="46" fill="#0b0620" opacity=".55"/><g class="stack">${pile}</g></a>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${y(D + T + 4)}" role="group">${plate}${lights}<image href="logos/nautra.svg" x="0" y="0" width="100" height="100" transform="translate(${W / 2} ${y(mid + 8)}) matrix(1 .43 -1 .43 0 0)"/>${stacks}</svg>`;
 }
@@ -130,17 +147,19 @@ function speak() {
   document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
   document.title = `${say('title')} | Nautra`;
   for (const element of document.querySelectorAll('[data-t]')) element.textContent = say(element.dataset.t);
+  $('verdict').textContent = say(device);
+  $('send').textContent = say(phone && navigator.share ? 'send' : 'copy');
   for (const [n, app] of APPS.entries()) {
     const item = $('apps').children[n];
     item.querySelector('.does').textContent = say(app.id);
     item.querySelector('.figures').textContent = say('figures', app);
-    item.querySelector('.open').textContent = say('open', app);
+    item.querySelector('.open').textContent = able ? say('open', app) : say('read');
     item.querySelector('.code').textContent = say('source');
   }
 }
 
 $('together').innerHTML = together();
-$('apps').innerHTML = APPS.map(({ id, name, slabs }) => `<li>${alone(slabs)}<div><h2>${name}</h2><p class="does"></p><p class="figures"></p><a class="open" href="${site(id)}"></a><a class="code" href="https://github.com/O6lvl4/sandbox-nautra-${id}"></a></div></li>`).join('');
+$('apps').innerHTML = APPS.map(({ id, name, slabs }) => `<li>${alone(slabs)}<div><h2>${name}</h2><p class="does"></p><p class="figures"></p><a class="open" href="${able ? site(id) : code(id)}"></a><a class="code" href="${code(id)}"></a></div></li>`).join('');
 $('docker').innerHTML = `<b>FROM</b> node:24-alpine
 <b>WORKDIR</b> /app
 <b>COPY</b> --from=build /app/.next/standalone ./
@@ -148,7 +167,19 @@ $('docker').innerHTML = `<b>FROM</b> node:24-alpine
 <b>ENV</b> PORT=8000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production
 <b>EXPOSE</b> 8000
 <b>CMD</b> ["node", "server.js"]`;
-$('cannot').hidden = typeof WebAssembly.Suspending === 'function';
+$('send').hidden = able;
+$('send').addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  try {
+    if (phone && navigator.share) await navigator.share({ title: say('title').replace('\n', ''), url });
+    else {
+      await navigator.clipboard.writeText(url);
+      $('send').textContent = say('copied');
+    }
+  } catch {
+    /* closed without sending */
+  }
+});
 const show = () => $('language').style.setProperty('--chosen', Object.keys(LANGUAGES).indexOf(language));
 $('language').innerHTML = Object.entries(LANGUAGES).map(([tag, name]) => `<label lang="${tag}"><input type="radio" name="language" value="${tag}"${tag === language ? ' checked' : ''}>${name}</label>`).join('');
 show();
