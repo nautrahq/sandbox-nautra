@@ -149,10 +149,12 @@ $('docker').innerHTML = `<b>FROM</b> node:24-alpine
 <b>EXPOSE</b> 8000
 <b>CMD</b> ["node", "server.js"]`;
 $('cannot').hidden = typeof WebAssembly.Suspending === 'function';
-$('language').innerHTML = Object.entries(LANGUAGES).map(([tag, name]) => `<option value="${tag}" lang="${tag}">${name}</option>`).join('');
-$('language').value = language;
-$('language').addEventListener('change', () => {
-  language = $('language').value;
+const show = () => $('language').style.setProperty('--chosen', Object.keys(LANGUAGES).indexOf(language));
+$('language').innerHTML = Object.entries(LANGUAGES).map(([tag, name]) => `<label lang="${tag}"><input type="radio" name="language" value="${tag}"${tag === language ? ' checked' : ''}>${name}</label>`).join('');
+show();
+$('language').addEventListener('change', event => {
+  language = event.target.value;
+  show();
   try {
     localStorage.setItem(KEY, language);
   } catch {
