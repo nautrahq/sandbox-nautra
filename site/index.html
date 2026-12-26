@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux images in a browser tab, on Nautra</title>
+<meta name="description" content="WordPress, Rails, Django and Next.js run from their Linux images inside a browser tab, with SQLite. No server, and no build for WebAssembly.">
+<meta property="og:title" content="WordPress and Rails, running inside a browser tab">
+<meta property="og:description" content="Linux images as they are, on Nautra. No server, and no build for WebAssembly.">
+<meta property="og:image" content="https://o6lvl4.github.io/sandbox-nautra/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logos/nautra.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<nav><a class="home" href="https://github.com/nautrahq/nautra"><img src="logos/nautra.svg" alt="" width="40" height="40">Nautra</a><select id="language" aria-label="Language"></select></nav>
+<h1 data-t="title">WordPress and Rails, running inside a browser tab</h1>
+<p class="lead" data-t="lead">These Linux images were not rebuilt for WebAssembly, and there is no server. Log in, write a post, add a record: it all happens in your tab.</p>
+<p id="cannot" hidden data-t="cannot"></p>
+<div id="together"></div>
+<ul id="apps"></ul>
+<p class="measured" data-t="measured">Time until the first page can be used, download included, measured in Chrome on an M4 Pro Mac.</p>
+</header>
+<main>
+<section class="two">
+<div><h2 data-t="build">An ordinary Dockerfile is enough</h2><p data-t="buildText"></p><p data-t="buildMore"></p></div>
+<pre><code id="docker"></code></pre>
+</section>
+<section>
+<h2 data-t="way">Where a click goes</h2>
+<ol class="way"><li><h3 data-t="way1"></h3><p data-t="way1Text"></p></li><li><h3 data-t="way2"></h3><p data-t="way2Text"></p></li><li><h3 data-t="way3"></h3><p data-t="way3Text"></p></li></ol>
+</section>
+<section class="two">
+<h2 data-t="know">Before you try it</h2>
+<ul class="know"><li data-t="know1"></li><li data-t="know2"></li><li data-t="know3"></li><li data-t="know4"></li></ul>
+</section>
+</main>
+<footer><p><a href="https://github.com/nautrahq/nautra" data-t="nautra">Nautra on GitHub</a><a href="https://github.com/O6lvl4/sandbox-nautra" data-t="code">Code of this page</a></p><p data-t="marks"></p></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>
