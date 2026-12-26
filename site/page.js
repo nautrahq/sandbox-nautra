@@ -91,8 +91,8 @@ const phone = navigator.userAgentData?.mobile ?? /Android|iPhone|iPad|Mobile/.te
 const device = able ? (phone ? 'maybe' : 'yes') : 'no';
 document.documentElement.dataset.device = device;
 
-const code = id => `https://github.com/O6lvl4/sandbox-nautra-${id}`;
-const site = id => `https://o6lvl4.github.io/sandbox-nautra-${id}/`;
+const code = id => `https://github.com/nautrahq/sandbox-nautra-${id}`;
+const site = id => `https://nautrahq.github.io/sandbox-nautra-${id}/`;
 
 // One slab, 300 wide, with its back corner at 0, 0 of its own group.
 function slab(name, x, y, scale, delay) {
