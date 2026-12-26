@@ -1,6 +1,6 @@
 const LANGUAGES = { en: 'English', ja: '日本語', zh: '中文' };
 const words = {
-  title: { en: 'WordPress and Rails, running inside a browser tab', ja: 'WordPress も Rails も、ブラウザのタブの中で動く', zh: 'WordPress 和 Rails，直接在浏览器标签页里运行' },
+  title: { en: 'WordPress and Rails, running inside a browser tab', ja: 'WordPress も Rails も、ブラウザのタブの中で動く', zh: 'WordPress 和 Rails，\n直接在浏览器标签页里运行' },
   lead: {
     en: 'These Linux images were not rebuilt for WebAssembly, and there is no server. Log in, write a post, add a record: it all happens in your tab.',
     ja: 'Linux のイメージを、WebAssembly 用に作り直さずに動かしています。サーバーはありません。ログインも、記事の公開も、データの追加も、すべてこのタブの中で動きます。',
