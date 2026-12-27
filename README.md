@@ -6,10 +6,10 @@ The way in to four applications that run from their Linux images inside a browse
 
 | Application | Code |
 | --- | --- |
-| [WordPress](https://wordpress.nautra.dev/) | [sandbox-nautra-wordpress](https://github.com/nautrahq/sandbox-nautra-wordpress) |
-| [Rails](https://rails.nautra.dev/) | [sandbox-nautra-rails](https://github.com/nautrahq/sandbox-nautra-rails) |
-| [Django](https://django.nautra.dev/) | [sandbox-nautra-django](https://github.com/nautrahq/sandbox-nautra-django) |
-| [Next.js](https://nextjs.nautra.dev/) | [sandbox-nautra-nextjs](https://github.com/nautrahq/sandbox-nautra-nextjs) |
+| [WordPress](https://sandbox-wordpress.nautra.dev/) | [sandbox-nautra-wordpress](https://github.com/nautrahq/sandbox-nautra-wordpress) |
+| [Rails](https://sandbox-rails.nautra.dev/) | [sandbox-nautra-rails](https://github.com/nautrahq/sandbox-nautra-rails) |
+| [Django](https://sandbox-django.nautra.dev/) | [sandbox-nautra-django](https://github.com/nautrahq/sandbox-nautra-django) |
+| [Next.js](https://sandbox-nextjs.nautra.dev/) | [sandbox-nautra-nextjs](https://github.com/nautrahq/sandbox-nautra-nextjs) |
 
 They need a recent Chrome or Edge on a computer.
 

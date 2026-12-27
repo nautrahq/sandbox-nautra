@@ -92,7 +92,7 @@ const device = able ? (phone ? 'maybe' : 'yes') : 'no';
 document.documentElement.dataset.device = device;
 
 const code = id => `https://github.com/nautrahq/sandbox-nautra-${id}`;
-const site = id => `https://${id}.nautra.dev/`;
+const site = id => `https://sandbox-${id}.nautra.dev/`;
 
 // One slab, 300 wide, with its back corner at 0, 0 of its own group.
 function slab(name, x, y, scale, delay) {
