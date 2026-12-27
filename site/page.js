@@ -13,9 +13,9 @@ const words = {
     zh: '你的浏览器具备所需功能，但尚未在手机上验证，可能会因内存不足而停止。'
   },
   no: {
-    en: 'The applications do not run in this browser: it lacks a WebAssembly feature they need (JSPI). They run in a recent Chrome or Edge on a computer.',
-    ja: 'お使いのブラウザでは動きません。必要な WebAssembly の機能（JSPI）がないためです。パソコンの新しい Chrome か Edge なら動きます。',
-    zh: '这些应用无法在你的浏览器中运行，因为缺少所需的 WebAssembly 功能（JSPI）。请在电脑上使用新版 Chrome 或 Edge。'
+    en: 'The applications do not run in this browser: it lacks a WebAssembly feature they need (JSPI). They run in a recent Chrome, Edge or Firefox on a computer.',
+    ja: 'お使いのブラウザでは動きません。必要な WebAssembly の機能（JSPI）がないためです。パソコンの新しい Chrome、Edge、Firefox なら動きます。',
+    zh: '这些应用无法在你的浏览器中运行，因为缺少所需的 WebAssembly 功能（JSPI）。请在电脑上使用新版 Chrome、Edge 或 Firefox。'
   },
   send: { en: 'Send the link to a computer', ja: 'パソコンにリンクを送る', zh: '把链接发送到电脑' },
   copy: { en: 'Copy the link', ja: 'リンクをコピー', zh: '复制链接' },
@@ -52,7 +52,7 @@ const words = {
   way3: { en: 'The usual server answers', ja: 'いつものサーバーが答える', zh: '由熟悉的服务器响应' },
   way3Text: { en: 'Puma, gunicorn, PHP or Node.js answers over HTTP, and the data goes into an SQLite file.', ja: 'Puma、gunicorn、PHP、Node.js が HTTP で応答し、データは SQLite のファイルに入ります。', zh: 'Puma、gunicorn、PHP 或 Node.js 通过 HTTP 响应，数据写入 SQLite 文件。' },
   know: { en: 'Before you try it', ja: '試す前に', zh: '试用之前' },
-  know1: { en: 'It needs a recent Chrome or Edge on a computer. It does not run on an iPhone.', ja: 'パソコンの新しい Chrome か Edge が必要です。iPhone では動きません。', zh: '需要电脑上的新版 Chrome 或 Edge，无法在 iPhone 上运行。' },
+  know1: { en: 'It needs a recent Chrome, Edge or Firefox on a computer. It does not run on an iPhone.', ja: 'パソコンの新しい Chrome、Edge、Firefox が必要です。iPhone では動きません。', zh: '需要电脑上的新版 Chrome、Edge 或 Firefox，无法在 iPhone 上运行。' },
   know2: { en: 'The first visit downloads 31 to 87 MB, depending on the application.', ja: '初回は、アプリによって31〜87 MB をダウンロードします。', zh: '首次访问需下载 31 至 87 MB，因应用而异。' },
   know3: { en: 'It takes one to two gigabytes of memory while it runs.', ja: '動いている間は、1〜2 GB ほどのメモリを使います。', zh: '运行时约占用 1 至 2 GB 内存。' },
   know4: { en: 'What you write stays in your tab, and is gone when you reload.', ja: '書いた内容はタブの中だけにあり、再読み込みすると消えます。', zh: '你写入的内容只保存在标签页中，刷新后就会消失。' },

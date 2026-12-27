@@ -11,7 +11,7 @@ The way in to four applications that run from their Linux images inside a browse
 | [Django](https://sandbox-django.nautra.dev/) | [sandbox-nautra-django](https://github.com/nautrahq/sandbox-nautra-django) |
 | [Next.js](https://sandbox-nextjs.nautra.dev/) | [sandbox-nautra-nextjs](https://github.com/nautrahq/sandbox-nautra-nextjs) |
 
-They need a recent Chrome or Edge on a computer.
+They need a recent Chrome, Edge or Firefox on a computer.
 
 The page is plain files in `site/`; open it with any static server.
 
