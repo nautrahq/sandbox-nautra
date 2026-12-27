@@ -1,6 +1,6 @@
 # Linux images in a browser tab, on Nautra
 
-**https://nautra.dev/** (English, 日本語, 中文)
+**https://sandbox.nautra.dev/** (English, 日本語, 中文)
 
 The way in to four applications that run from their Linux images inside a browser tab, on [Nautra](https://github.com/nautrahq/nautra), with SQLite and without a server:
 
